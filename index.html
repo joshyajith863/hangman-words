@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Guess</title>
+  <meta name="description" content="A hangman-style word guessing game with categories: guess the hidden word one letter at a time before you run out of tries.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    svg { width: 180px; height: 200px; }
+    svg .part { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; fill: none; visibility: hidden; }
+    svg .part.on { visibility: visible; }
+    svg .base { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+    #word { font-size: 2rem; letter-spacing: .4em; font-family: ui-monospace, monospace; margin: 0; text-align: center; }
+    #keys { display: grid; grid-template-columns: repeat(9, min(40px, 9vw)); gap: 6px; }
+    #keys button { padding: 8px 0; }
+    #keys button.hit { background: var(--good); color: #0b1a13; }
+    #keys button.miss { background: #3a2028; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Word Guess</h1>
+  <p class="how">Guess the hidden word one letter at a time. Six wrong guesses and the round is lost.</p>
+  <div class="hud">Category <b id="cat"></b> Wrong <b id="wrong">0/6</b> Streak <b id="streak">0</b></div>
+  <svg viewBox="0 0 180 200" aria-hidden="true">
+    <line class="base" x1="20" y1="190" x2="120" y2="190"/><line class="base" x1="50" y1="190" x2="50" y2="15"/>
+    <line class="base" x1="50" y1="15" x2="130" y2="15"/><line class="base" x1="130" y1="15" x2="130" y2="40"/>
+    <circle class="part" cx="130" cy="58" r="18"/><line class="part" x1="130" y1="76" x2="130" y2="130"/>
+    <line class="part" x1="130" y1="90" x2="105" y2="112"/><line class="part" x1="130" y1="90" x2="155" y2="112"/>
+    <line class="part" x1="130" y1="130" x2="110" y2="165"/><line class="part" x1="130" y1="130" x2="150" y2="165"/>
+  </svg>
+  <p id="word" aria-live="polite"></p>
+  <div id="keys"></div>
+  <p class="msg" id="msg"></p>
+  <button class="primary" id="next">New word</button>
+  <script src="game.js"></script>
+</body>
+</html>
